@@ -222,5 +222,10 @@ node_modules/
 frontend/dist/
 frontend/tsconfig.tsbuildinfo
 
+# The Python packaging `lib/` rule above is unanchored and would otherwise also
+# swallow frontend/src/lib/ (our FFT/spectrogram code) - un-ignore it explicitly.
+!frontend/src/lib/
+!frontend/src/lib/**
+
 # TTS Studio - runtime data (generated/uploaded audio)
 backend/.data/
