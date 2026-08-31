@@ -1,4 +1,12 @@
-import type { GenerateResponse, ModelInfo, ParamValues, ReferenceAudioInfo } from "./types";
+import type {
+  CompareEntry,
+  GenerateResponse,
+  LeaderboardResponse,
+  ModelInfo,
+  ParamValues,
+  ReferenceAudioInfo,
+  VoteWinner,
+} from "./types";
 
 async function unwrap<T>(res: Response): Promise<T> {
   if (!res.ok) {
@@ -43,4 +51,23 @@ export async function generate(
     }),
   });
   return unwrap<GenerateResponse>(res);
+}
+
+export async function submitVote(
+  text: string,
+  a: CompareEntry,
+  b: CompareEntry,
+  winner: VoteWinner,
+): Promise<{ status: string }> {
+  const res = await fetch("/api/compare/vote", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, a, b, winner }),
+  });
+  return unwrap<{ status: string }>(res);
+}
+
+export async function getLeaderboard(): Promise<LeaderboardResponse> {
+  const res = await fetch("/api/compare/leaderboard");
+  return unwrap<LeaderboardResponse>(res);
 }

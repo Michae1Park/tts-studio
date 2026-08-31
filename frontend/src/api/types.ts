@@ -52,3 +52,28 @@ export interface GenerateResponse {
 }
 
 export type ParamValues = Record<string, string | number | boolean>;
+
+export type VoteWinner = "a" | "b" | "tie";
+
+export interface CompareEntry {
+  model_id: string;
+  display_name: string;
+  params: ParamValues;
+  generation_id: string;
+  metrics: GenerateMetrics;
+}
+
+export interface LeaderboardEntry {
+  model_id: string;
+  display_name: string;
+  wins: number;
+  losses: number;
+  ties: number;
+  comparisons: number;
+  win_rate: number;
+}
+
+export interface LeaderboardResponse {
+  entries: LeaderboardEntry[];
+  total_votes: number;
+}
