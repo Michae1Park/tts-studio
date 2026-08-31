@@ -28,5 +28,9 @@ class Settings(BaseSettings):
     def outputs_dir(self) -> Path:
         return Path(self.data_dir).resolve() / "outputs"
 
+    @property
+    def votes_path(self) -> Path:
+        return Path(self.data_dir).resolve() / "votes.jsonl"
+
 
 settings = Settings()

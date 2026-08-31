@@ -63,3 +63,33 @@ class GenerateResponse(BaseModel):
 class HealthOut(BaseModel):
     status: str
     models: list[dict[str, Any]]
+
+
+class CompareEntry(BaseModel):
+    model_id: str
+    display_name: str
+    params: dict[str, Any]
+    generation_id: str
+    metrics: MetricsOut
+
+
+class VoteRequest(BaseModel):
+    text: str
+    a: CompareEntry
+    b: CompareEntry
+    winner: Literal["a", "b", "tie"]
+
+
+class LeaderboardEntry(BaseModel):
+    model_id: str
+    display_name: str
+    wins: int
+    losses: int
+    ties: int
+    comparisons: int
+    win_rate: float
+
+
+class LeaderboardOut(BaseModel):
+    entries: list[LeaderboardEntry]
+    total_votes: int
