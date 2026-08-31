@@ -1,0 +1,22 @@
+[project]
+name = "tts-studio-qwen-worker"
+version = "0.1.0"
+description = "Isolated worker process serving Qwen3-TTS, kept in its own venv because qwen-tts pins a transformers version incompatible with chatterbox-tts (see backend/pyproject.toml)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "numpy>=1.26.0",
+    "soundfile>=0.12.1",
+    "torch>=2.4.0",
+    "qwen-tts>=0.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["worker"]
